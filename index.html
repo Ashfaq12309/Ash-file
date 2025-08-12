@@ -1,0 +1,21 @@
+<!Ash html>
+<html>
+<head>
+  <title>Open Camera</title>
+</head>
+<body>
+  <h1>Camera Access</h1>
+  <video id="video" autoplay playsinline></video>
+
+  <script>
+    // Ask for camera permission
+    navigator.mediaDevices.getUserMedia({ video: true })
+      .then(stream => {
+        document.getElementById('video').srcObject = stream;
+      })
+      .catch(err => {
+        console.error("Camera access denied:", err);
+      });
+  </script>
+</body>
+</html>
